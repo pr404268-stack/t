@@ -1,0 +1,61 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter first number">
+
+    <br><br>
+
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <br><br>
+
+    <button onclick="calculate('+')">Addition</button>
+    <button onclick="calculate('-')">Subtraction</button>
+    <button onclick="calculate('*')">Multiplication</button>
+    <button onclick="calculate('/')">Division</button>
+    <button onclick="calculate('%')">Modulus</button>
+
+    <script>
+        function calculate(operator) {
+
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+
+            let result;
+
+            if (operator == '+') {
+                result = a + b;
+            }
+            else if (operator == '-') {
+                result = a - b;
+            }
+            else if (operator == '*') {
+                result = a * b;
+            }
+            else if (operator == '/') {
+                if (b == 0) {
+                    alert("Cannot divide by zero");
+                    return;
+                }
+                result = a / b;
+            }
+            else if (operator == '%') {
+                if (b == 0) {
+                    alert("Cannot calculate modulus by zero");
+                    return;
+                }
+                result = a % b;
+            }
+
+            alert("Result = " + result);
+        }
+    </script>
+
+</body>
+</html>
